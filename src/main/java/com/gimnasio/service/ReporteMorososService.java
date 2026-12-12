@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Andrés Vargas León (113120163), Jose Gabriel Castro Berrocal (119300589),
+ *              Roberth Cordero Alvarez (206500842)
+ * Archivo: ReporteMorososService.java
+ * Descripción: Generación del reporte de clientes morosos y su exportación a PDF.
+ * Fecha: 12/12/2026
+ */
 package com.gimnasio.service;
 
 import java.awt.Color;
@@ -24,6 +34,11 @@ import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
 
+/**
+ * Servicio del Reporte 2: arma la lista de clientes morosos con sus días de atraso
+ * y la exporta a PDF con OpenPDF. Reutiliza la regla de morosidad de PagoService,
+ * por eso el reporte siempre coincide con la pantalla de morosos.
+ */
 @Service
 public class ReporteMorososService {
 
@@ -35,7 +50,12 @@ public class ReporteMorososService {
         this.pagoService = pagoService;
     }
 
-    // Arma el Reporte 2: una fila por cada cliente moroso a la fecha de hoy
+    /**
+     * Arma el reporte de morosos a la fecha de hoy.
+     *
+     * @return una fila por cada cliente moroso, con su último vencimiento y sus días de
+     *         atraso (ambos null si nunca ha pagado)
+     */
     public List<ReporteMoroso> generar() {
         LocalDate hoy = LocalDate.now();
         List<ReporteMoroso> filas = new ArrayList<>();
@@ -47,17 +67,24 @@ public class ReporteMorososService {
                 filas.add(new ReporteMoroso(cliente, null, null));     // nunca ha pagado
             } else {
                 LocalDate vencimiento = ultimo.getFechaVencimiento();
-                long dias = ChronoUnit.DAYS.between(vencimiento, hoy);  // días desde que venció hasta hoy
+                // Días desde que venció hasta hoy; como el cliente es moroso, siempre es 1 o más
+                long dias = ChronoUnit.DAYS.between(vencimiento, hoy);
                 filas.add(new ReporteMoroso(cliente, vencimiento, dias));
             }
         }
         return filas;
     }
 
-    // Crea el PDF del Reporte 2
+    /**
+     * Crea el archivo PDF del reporte de morosos.
+     *
+     * @param filas las filas que devuelve generar()
+     * @return el PDF en bytes, listo para descargar
+     * @throws DocumentException si ocurre un error al crear el PDF
+     */
     public byte[] generarPdf(List<ReporteMoroso> filas) throws DocumentException {
         ByteArrayOutputStream salida = new ByteArrayOutputStream();
-        Document documento = new Document(PageSize.A4);
+        Document documento = new Document(PageSize.A4);   // hoja vertical: la tabla tiene 5 columnas
         PdfWriter.getInstance(documento, salida);
         documento.open();
 
@@ -70,6 +97,7 @@ public class ReporteMorososService {
         documento.add(new Paragraph("Total de clientes morosos: " + filas.size(), fuenteNormal));
         documento.add(new Paragraph(" "));
 
+        // La tabla se llena celda por celda: cada 5 celdas empieza una fila nueva
         PdfPTable tabla = new PdfPTable(5);
         tabla.setWidthPercentage(100);
         tabla.setWidths(new float[] {1.5f, 2.5f, 3.5f, 1.8f, 1.2f});
