@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Andrés Vargas León (CEDULA_ANDRES), Jose Gabriel Castro Berrocal (CEDULA_GABRIEL),
+ *              Roberth Cordero Alvarez (CEDULA_ROBERTH)
+ * Archivo: Pago.java
+ * Descripción: Entidad que representa un pago de membresía de un cliente.
+ * Fecha: 12/12/2026
+ */
 package com.gimnasio.model;
 
 import java.time.LocalDate;
@@ -13,7 +23,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-
+/**
+ * Pago de membresía registrado por el administrador. Un cliente puede tener muchos
+ * pagos (relación de uno a muchos). La fecha de vencimiento del último pago es la
+ * que decide si el cliente está al día o es moroso; ese estado no se guarda,
+ * se calcula en PagoService.
+ */
 @Entity
 @Table(name = "pagos")
 public class Pago {

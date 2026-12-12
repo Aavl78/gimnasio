@@ -1,3 +1,14 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Andrés Vargas León (CEDULA_ANDRES), Jose Gabriel Castro Berrocal (CEDULA_GABRIEL),
+ *              Roberth Cordero Alvarez (CEDULA_ROBERTH)
+ * Archivo: Usuario.java
+ * Descripción: Entidad que representa a un usuario del sistema, entrenador o cliente.
+ * Fecha: 12/12/2026
+ */
+
 package com.gimnasio.model;
 
 import jakarta.persistence.Column;
@@ -10,6 +21,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+/**
+ * Usuario del sistema. Según su rol puede ser un entrenador, que administra el
+ * gimnasio, o un cliente, que se matricula en las clases. La contraseña se guarda
+ * encriptada con BCrypt y un usuario desactivado no puede iniciar sesión.
+ */
 
 @Entity
 @Table(name = "usuarios")
