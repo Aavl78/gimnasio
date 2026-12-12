@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es"
       xmlns:th="http://www.thymeleaf.org"
@@ -40,6 +41,14 @@
                 </li>
                 <li class="nav-item" sec:authorize="hasRole('ENTRENADOR')">
                     <a class="nav-link" th:href="@{/admin/pagos/morosos}">Morosos</a>
+                </li>
+
+                <!-- Nuevos reportes para ENTRENADOR -->
+                <li class="nav-item" sec:authorize="hasRole('ENTRENADOR')">
+                    <a class="nav-link" th:href="@{/admin/reportes/clases}">Reporte de clases</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('ENTRENADOR')">
+                    <a class="nav-link" th:href="@{/admin/reportes/morosos}">Reporte de morosos</a>
                 </li>
 
                 <!-- Solo CLIENTE -->
