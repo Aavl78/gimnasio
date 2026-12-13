@@ -1,0 +1,122 @@
+package com.gimnasio.service;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.Font;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.stereotype.Service;
+
+import com.gimnasio.model.Clase;
+import com.gimnasio.model.EstadoReserva;
+import com.gimnasio.model.ReporteClase;
+import com.gimnasio.model.Reserva;
+import com.gimnasio.model.Usuario;
+import com.gimnasio.repository.ClaseRepository;
+import com.gimnasio.repository.ReservaRepository;
+
+@Service
+public class ReporteClaseService {
+
+    private static final DateTimeFormatter FORMATO_DIA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter FORMATO_FECHA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+    private final ClaseRepository claseRepository;
+    private final ReservaRepository reservaRepository;
+
+    public ReporteClaseService(ClaseRepository claseRepository, ReservaRepository reservaRepository) {
+        this.claseRepository = claseRepository;
+        this.reservaRepository = reservaRepository;
+    }
+
+    // Arma el Reporte 1: una fila por cada clase que empieza dentro del rango
+    public List<ReporteClase> generar(LocalDate desde, LocalDate hasta) {
+        if (desde == null || hasta == null) {
+            throw new IllegalArgumentException("Debe indicar la fecha inicial y la fecha final");
+        }
+        if (desde.isAfter(hasta)) {
+            throw new IllegalArgumentException("La fecha inicial no puede ser posterior a la fecha final");
+        }
+
+        // Se toman los días completos: desde las 00:00 del primer día hasta las 23:59:59 del último
+        LocalDateTime inicio = desde.atStartOfDay();
+        LocalDateTime fin = hasta.atTime(23, 59, 59);
+
+        List<ReporteClase> filas = new ArrayList<>();
+        for (Clase clase : claseRepository.findByFechaHoraInicioBetweenOrderByFechaHoraInicioAsc(inicio, fin)) {
+            // Matriculados: clientes con reserva ACTIVA en esta clase
+            List<Usuario> clientes = new ArrayList<>();
+            for (Reserva r : reservaRepository.findByClaseIdAndEstadoOrderByClienteNombreAsc(clase.getId(), EstadoReserva.ACTIVA)) {
+                clientes.add(r.getCliente());
+            }
+            // Cancelaciones: reservas CANCELADAS de esta clase (por el cliente, el admin o la clase)
+            long cancelaciones = reservaRepository.countByClaseIdAndEstado(clase.getId(), EstadoReserva.CANCELADA);
+
+            filas.add(new ReporteClase(clase, clientes, cancelaciones));
+        }
+        return filas;
+    }
+
+    // Crea el archivo de Excel (.xlsx) con las filas del reporte
+    public byte[] generarExcel(List<ReporteClase> filas, LocalDate desde, LocalDate hasta) throws IOException {
+        try (XSSFWorkbook libro = new XSSFWorkbook();
+             ByteArrayOutputStream salida = new ByteArrayOutputStream()) {
+
+            Sheet hoja = libro.createSheet("Reporte por clase");
+
+            // Estilo en negrita para el título y los encabezados
+            Font negrita = libro.createFont();
+            negrita.setBold(true);
+            CellStyle estiloNegrita = libro.createCellStyle();
+            estiloNegrita.setFont(negrita);
+
+            // Fila 0: título
+            Cell celdaTitulo = hoja.createRow(0).createCell(0);
+            celdaTitulo.setCellValue("Reporte por clase del " + desde.format(FORMATO_DIA) + " al " + hasta.format(FORMATO_DIA));
+            celdaTitulo.setCellStyle(estiloNegrita);
+
+            // Fila 2: encabezados
+            String[] encabezados = {"Clase", "Entrenador", "Fecha y hora", "Estado", "Cupo máximo",
+                    "Matriculados", "Cancelaciones", "Clientes matriculados"};
+            Row filaEncabezados = hoja.createRow(2);
+            for (int i = 0; i < encabezados.length; i++) {
+                Cell celda = filaEncabezados.createCell(i);
+                celda.setCellValue(encabezados[i]);
+                celda.setCellStyle(estiloNegrita);
+            }
+
+            // Desde la fila 3: una fila por clase
+            int numeroFila = 3;
+            for (ReporteClase f : filas) {
+                Row fila = hoja.createRow(numeroFila);
+                fila.createCell(0).setCellValue(f.getClase().getNombre());
+                fila.createCell(1).setCellValue(f.getClase().getEntrenador().getNombre());
+                fila.createCell(2).setCellValue(f.getClase().getFechaHoraInicio().format(FORMATO_FECHA_HORA));
+                fila.createCell(3).setCellValue(f.getClase().isCancelada() ? "Cancelada" : "Activa");
+                fila.createCell(4).setCellValue(f.getClase().getCupoMaximo());
+                fila.createCell(5).setCellValue(f.getMatriculados());
+                fila.createCell(6).setCellValue(f.getCancelaciones());
+                fila.createCell(7).setCellValue(f.getClientesTexto());
+                numeroFila++;
+            }
+
+            // Ajustar el ancho de cada columna a su contenido
+            for (int i = 0; i < encabezados.length; i++) {
+                hoja.autoSizeColumn(i);
+            }
+
+            libro.write(salida);
+            return salida.toByteArray();
+        }
+    }
+}
+

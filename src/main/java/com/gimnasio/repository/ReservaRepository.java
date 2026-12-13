@@ -58,4 +58,8 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     @EntityGraph(attributePaths = {"cliente", "clase"})
     List<Reserva> findByClaseIdAndEstadoOrderByFechaReservaDesc(Long claseId, EstadoReserva estado);
 
+    // Reporte 1: reservas de una clase con un estado, trayendo también al cliente, por nombre
+    @EntityGraph(attributePaths = "cliente")
+    List<Reserva> findByClaseIdAndEstadoOrderByClienteNombreAsc(Long claseId, EstadoReserva estado);
+
 }
