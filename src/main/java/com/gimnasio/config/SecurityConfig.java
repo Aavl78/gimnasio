@@ -1,4 +1,13 @@
-
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Andrés Vargas León 113120163, Jose Gabriel Castro Berrocal 119300589,
+ *              Roberth Cordero Alvarez 206500842
+ * Archivo: SecurityConfig.java
+ * Descripción: Configura la seguridad, autenticación y permisos de acceso de los usuarios.
+ * Fecha: 12/12/2026
+ */
 package com.gimnasio.config;
 
 import org.springframework.context.annotation.Bean;

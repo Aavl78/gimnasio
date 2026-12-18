@@ -1,3 +1,13 @@
+/*
+ * Universidad Central
+ * Curso: Programación de Lenguajes de Cuarta Generación
+ * Proyecto: Sistema de Reserva de Clases de Gimnasio
+ * Integrantes: Andrés Vargas León 113120163, Jose Gabriel Castro Berrocal 119300589,
+ *              Roberth Cordero Alvarez 206500842
+ * Archivo: ReporteClasePdfController.java
+ * Descripción: Controla la generación y descarga del reporte de clases en formato PDF.
+ * Fecha: 12/12/2026
+ */
 package com.gimnasio.controller;
 
 import java.time.LocalDate;
