@@ -26,6 +26,11 @@ import com.gimnasio.service.ReporteClasePdfService;
 import com.gimnasio.service.ReporteClaseService;
 import com.lowagie.text.DocumentException;
 
+/**
+ * Controller de la exportación a PDF del Reporte 1. Está separado de ReporteClaseController
+ * para que cada integrante trabajara en su propio archivo. Solo lo usa el entrenador.
+ */
+
 @Controller
 public class ReporteClasePdfController {
 
@@ -38,7 +43,14 @@ public class ReporteClasePdfController {
         this.reporteClasePdfService = reporteClasePdfService;
     }
 
-    // Descarga el Reporte 1 en PDF
+/**
+     * Descarga el reporte por clase en PDF.
+     *
+     * @param desde fecha inicial del rango
+     * @param hasta fecha final del rango
+     * @return el archivo PDF para descargar
+     * @throws DocumentException si ocurre un error al crear el PDF
+     */
     @GetMapping("/admin/reportes/clases/pdf")
     public ResponseEntity<byte[]> exportarPdf(
             @RequestParam("desde") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
