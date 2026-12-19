@@ -58,26 +58,8 @@ public class ClaseService {
         return claseRepository.findAllByOrderByFechaHoraInicioAsc();
     }
 
+    
     /**
-     * Busca una clase por su id.
-     *
-     * @param id id de la clase
-     * @return la clase encontrada
-     * @throws IllegalArgumentException si la clase no existe
-     */
-    public List<Clase> listarDisponibles() {
-        List<Clase> disponibles = new ArrayList<>();
-        LocalDateTime ahora = LocalDateTime.now();
-
-        for (Clase c : claseRepository.findAllByOrderByFechaHoraInicioAsc()) {
-            if (!c.isCancelada() && c.getFechaHoraInicio().isAfter(ahora)) {
-                disponibles.add(c);
-            }
-        }
-        return disponibles;
-    }
-
-        /**
      * Lista las clases que ve el cliente: las no canceladas de los últimos 7 días en adelante.
      * También muestra las finalizadas, para que sea el service el que rechace la matrícula (regla R3).
      *
