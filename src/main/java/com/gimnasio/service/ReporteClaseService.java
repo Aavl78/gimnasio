@@ -34,6 +34,11 @@ import com.gimnasio.model.Usuario;
 import com.gimnasio.repository.ClaseRepository;
 import com.gimnasio.repository.ReservaRepository;
 
+/**
+ * Servicio del Reporte 1: arma el reporte de clases por rango de fechas y lo exporta
+ * a Excel con Apache POI. El PDF usa las mismas filas, por eso pantalla, Excel y PDF
+ * siempre coinciden.
+ */
 @Service
 public class ReporteClaseService {
 
@@ -48,7 +53,14 @@ public class ReporteClaseService {
         this.reservaRepository = reservaRepository;
     }
 
-    // Arma el Reporte 1: una fila por cada clase que empieza dentro del rango
+    /**
+     * Arma el reporte de las clases que empiezan dentro del rango, tomando los días completos.
+     *
+     * @param desde fecha inicial del rango
+     * @param hasta fecha final del rango
+     * @return una fila por clase, con sus matriculados y sus cancelaciones
+     * @throws IllegalArgumentException si falta una fecha o si la inicial es posterior a la final
+     */
     public List<ReporteClase> generar(LocalDate desde, LocalDate hasta) {
         if (desde == null || hasta == null) {
             throw new IllegalArgumentException("Debe indicar la fecha inicial y la fecha final");
@@ -76,7 +88,14 @@ public class ReporteClaseService {
         return filas;
     }
 
-    // Crea el archivo de Excel (.xlsx) con las filas del reporte
+    /**
+     * Arma el reporte de las clases que empiezan dentro del rango, tomando los días completos.
+     *
+     * @param desde fecha inicial del rango
+     * @param hasta fecha final del rango
+     * @return una fila por clase, con sus matriculados y sus cancelaciones
+     * @throws IllegalArgumentException si falta una fecha o si la inicial es posterior a la final
+     */
     public byte[] generarExcel(List<ReporteClase> filas, LocalDate desde, LocalDate hasta) throws IOException {
         try (XSSFWorkbook libro = new XSSFWorkbook();
              ByteArrayOutputStream salida = new ByteArrayOutputStream()) {

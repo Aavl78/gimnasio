@@ -27,6 +27,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.gimnasio.model.ReporteClase;
 import com.gimnasio.service.ReporteClaseService;
 
+/**
+ * Controller del Reporte 1 (clases por rango de fechas): lo muestra en pantalla y lo
+ * descarga en Excel. Está bajo /admin, así que solo el entrenador puede verlo.
+ */
 @Controller
 @RequestMapping("/admin/reportes/clases")
 public class ReporteClaseController {
@@ -37,7 +41,15 @@ public class ReporteClaseController {
         this.reporteClaseService = reporteClaseService;
     }
 
-    // Muestra el formulario y, si se presionó "Generar", el reporte en pantalla
+    /**
+     * Muestra el formulario de fechas y, si se presionó "Generar reporte", el reporte.
+     *
+     * @param desde   fecha inicial, o null si todavía no se eligió
+     * @param hasta   fecha final, o null si todavía no se eligió
+     * @param generar viene del botón "Generar reporte"; sin él solo se muestra el formulario
+     * @param model   datos que se envían a la vista
+     * @return la vista admin/reporte-clases
+     */
     @GetMapping
     public String ver(@RequestParam(name = "desde", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
                       @RequestParam(name = "hasta", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
@@ -55,7 +67,14 @@ public class ReporteClaseController {
         return "admin/reporte-clases";
     }
 
-    // Descarga el reporte en Excel
+    /**
+     * Descarga el reporte por clase en Excel.
+     *
+     * @param desde fecha inicial del rango
+     * @param hasta fecha final del rango
+     * @return el archivo .xlsx para descargar
+     * @throws IOException si ocurre un error al crear el archivo
+     */
     @GetMapping("/excel")
     public ResponseEntity<byte[]> exportarExcel(
             @RequestParam("desde") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,

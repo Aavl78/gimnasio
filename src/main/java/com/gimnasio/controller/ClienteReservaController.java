@@ -24,6 +24,10 @@ import com.gimnasio.model.Usuario;
 import com.gimnasio.service.ClienteService;
 import com.gimnasio.service.ReservaService;
 
+/**
+ * Controller de "Mis reservas": el cliente ve sus reservas activas y su historial,
+ * y puede cancelar. Solo ve y cancela sus propias reservas.
+ */
 @Controller
 @RequestMapping("/cliente/reservas")
 public class ClienteReservaController {
@@ -36,6 +40,13 @@ public class ClienteReservaController {
         this.clienteService = clienteService;
     }
 
+    /**
+     * Muestra las reservas activas y el historial del cliente que inició sesión.
+     *
+     * @param principal usuario que inició sesión; su nombre es el correo
+     * @param model     datos que se envían a la vista
+     * @return la vista cliente/reservas
+     */
     @GetMapping
     public String misReservas(Principal principal, Model model) {
         Usuario cliente = clienteService.buscarPorCorreo(principal.getName());
@@ -44,6 +55,14 @@ public class ClienteReservaController {
         return "cliente/reservas";
     }
 
+    /**
+     * Cancela una reserva del cliente que inició sesión.
+     *
+     * @param id        id de la reserva
+     * @param principal usuario que inició sesión; su nombre es el correo
+     * @param redirect  mensaje de éxito o de error que se muestra después de redirigir
+     * @return redirección a "Mis reservas"
+     */
     @PostMapping("/{id}/cancelar")
     public String cancelar(@PathVariable("id") Long id, Principal principal,
                            RedirectAttributes redirect) {

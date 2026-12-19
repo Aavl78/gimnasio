@@ -25,6 +25,11 @@ import com.gimnasio.repository.ClaseRepository;
 import com.gimnasio.repository.ReservaRepository;
 import com.gimnasio.repository.UsuarioRepository;
 
+/**
+ * Servicio con las reglas de negocio de las reservas: matrícula (reglas R1 a R5),
+ * cancelación por el cliente (R6 y R7) y por el administrador (R8), listados del
+ * cliente y filtros del monitoreo.
+ */
 @Service
 public class ReservaService {
 
@@ -44,12 +49,28 @@ public class ReservaService {
         this.pagoService = pagoService;
     }
 
+    /**
+     * Busca una reserva por su id.
+     *
+     * @param id id de la reserva
+     * @return la reserva encontrada
+     * @throws IllegalArgumentException si la reserva no existe
+     */
     public Reserva buscarPorId(Long id) {
         return reservaRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Reserva no encontrada"));
     }
 
-    // MATRÍCULA: revisa las reglas una por una. Si una falla, lanza su mensaje y NO se guarda nada
+    /**
+     * Matricula a un cliente en una clase. Revisa las reglas en el orden R1, R3, R5, R2, R4:
+     * el duplicado (R5) va antes que el traslape (R4) porque una clase siempre se cruza
+     * consigo misma. Si una regla falla, no se guarda nada.
+     *
+     * @param clienteId id del cliente que se matricula
+     * @param claseId   id de la clase
+     * @return la reserva creada, en estado ACTIVA
+     * @throws IllegalArgumentException si alguna regla no se cumple; el mensaje dice cuál
+     */
     @Transactional
     public Reserva matricular(Long clienteId, Long claseId) {
         Usuario cliente = usuarioRepository.findById(clienteId)
@@ -96,7 +117,15 @@ public class ReservaService {
         return reservaRepository.save(reserva);
     }
 
-    // CANCELACIÓN POR EL CLIENTE (R6 y R7)
+    /**
+     * Cancela una reserva a pedido del cliente: solo sus propias reservas y hasta
+     * 15 minutos después del inicio de la clase (reglas R6 y R7).
+     *
+     * @param reservaId id de la reserva
+     * @param clienteId id del cliente que inició sesión
+     * @throws IllegalArgumentException si la reserva no es suya, si ya estaba cancelada
+     *                                  o si ya pasó el límite de tiempo
+     */
     @Transactional
     public void cancelarPorCliente(Long reservaId, Long clienteId) {
         Reserva reserva = buscarPorId(reservaId);
@@ -121,7 +150,12 @@ public class ReservaService {
         reservaRepository.save(reserva);
     }
 
-    // Reservas activas: estado ACTIVA y la clase todavía no termina
+    /**
+     * Lista las reservas activas del cliente cuya clase todavía no termina.
+     *
+     * @param clienteId id del cliente
+     * @return sus reservas activas
+     */
     public List<Reserva> listarActivasDelCliente(Long clienteId) {
         List<Reserva> activas = new ArrayList<>();
         LocalDateTime ahora = LocalDateTime.now();
@@ -133,7 +167,12 @@ public class ReservaService {
         return activas;
     }
 
-    // Historial: reservas canceladas o de clases que ya pasaron
+    /**
+     * Lista el historial del cliente: reservas canceladas o de clases que ya terminaron.
+     *
+     * @param clienteId id del cliente
+     * @return su historial de reservas
+     */
     public List<Reserva> listarHistorialDelCliente(Long clienteId) {
         List<Reserva> historial = new ArrayList<>();
         LocalDateTime ahora = LocalDateTime.now();
@@ -147,7 +186,13 @@ public class ReservaService {
 
     // ===== Monitoreo del administrador (filtros) =====
 
-    // Filtra por clase, por estado, por ambos o sin filtro
+    /**
+     * Filtra las reservas para el monitoreo del administrador. Cada filtro es opcional.
+     *
+     * @param claseId id de la clase, o null para todas
+     * @param estado  estado de la reserva, o null para todos
+     * @return las reservas que cumplen los filtros, de la más reciente a la más vieja
+     */
     public List<Reserva> filtrar(Long claseId, EstadoReserva estado) {
         if (claseId != null && estado != null) {
             return reservaRepository.findByClaseIdAndEstadoOrderByFechaReservaDesc(claseId, estado);
@@ -161,7 +206,12 @@ public class ReservaService {
         return reservaRepository.findAllByOrderByFechaReservaDesc();
     }
 
-    // R8: el administrador puede cancelar cualquier reserva (sin límite de 15 minutos)
+    /**
+     * Cancela cualquier reserva a pedido del administrador, sin límite de tiempo (regla R8).
+     *
+     * @param reservaId id de la reserva
+     * @throws IllegalArgumentException si la reserva no existe o ya estaba cancelada
+     */
     @Transactional
     public void cancelarPorAdmin(Long reservaId) {
         Reserva reserva = buscarPorId(reservaId);
