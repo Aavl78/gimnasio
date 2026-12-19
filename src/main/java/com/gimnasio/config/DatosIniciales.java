@@ -28,8 +28,27 @@ import com.gimnasio.repository.PagoRepository;
 import com.gimnasio.repository.ReservaRepository;
 import com.gimnasio.repository.UsuarioRepository;
 
+
+/**
+ * Carga los datos de prueba al arrancar la aplicación: usuarios de cada rol y, solo si la
+ * base no tiene pagos, los pagos, clases y reservas que permiten probar los casos C1 a C8
+ * (cliente al día, cliente moroso, clase llena y clase finalizada).
+ */
+
 @Configuration
 public class DatosIniciales {
+
+        /**
+     * Crea los datos de prueba. Las fechas se calculan desde el día en que se ejecuta,
+     * por eso conviene borrar la carpeta data antes de una demostración.
+     *
+     * @param repo        repositorio de usuarios
+     * @param claseRepo   repositorio de clases
+     * @param pagoRepo    repositorio de pagos
+     * @param reservaRepo repositorio de reservas
+     * @param encoder     encriptador BCrypt para las contraseñas
+     * @return la tarea que Spring ejecuta al arrancar
+     */
 
     @Bean
     public CommandLineRunner cargarUsuarios(UsuarioRepository repo, ClaseRepository claseRepo,

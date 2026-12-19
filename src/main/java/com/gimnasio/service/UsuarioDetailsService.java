@@ -19,15 +19,27 @@ import org.springframework.stereotype.Service;
 import com.gimnasio.model.Usuario;
 import com.gimnasio.repository.UsuarioRepository;
 
+/**
+ * Conecta Spring Security con nuestra tabla de usuarios: en el login busca al usuario
+ * por su correo y le entrega su contraseña encriptada, su rol y si está activo.
+ */
+
 @Service
 
 public class UsuarioDetailsService implements UserDetailsService {
     private final UsuarioRepository usuarioRepository;
 
-    // Inyección de dependencias por constructor
     public UsuarioDetailsService(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
     }
+
+    /**
+     * Busca al usuario que intenta iniciar sesión. Un usuario desactivado no puede entrar.
+     *
+     * @param correo correo escrito en el login
+     * @return los datos del usuario para Spring Security
+     * @throws UsernameNotFoundException si no existe un usuario con ese correo
+     */
 
     @Override
     public UserDetails loadUserByUsername(String correo) throws UsernameNotFoundException {

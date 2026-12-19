@@ -13,6 +13,11 @@ package com.gimnasio;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/**
+ * Punto de entrada del Sistema de Reserva de Clases de Gimnasio. Arranca la aplicación
+ * Spring Boot con su servidor web y su base de datos H2.
+ */
+
 @SpringBootApplication
 public class GimnasioApplication {
 
