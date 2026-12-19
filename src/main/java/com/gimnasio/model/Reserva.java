@@ -24,6 +24,11 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+/**
+ * Matrícula de un cliente en una clase. Tiene dos relaciones de uno a muchos: un cliente
+ * tiene muchas reservas y una clase tiene muchas reservas. Una reserva nunca se borra:
+ * al cancelarse cambia a CANCELADA y guarda cuándo y quién la canceló (regla R6).
+ */
 @Entity
 @Table(name = "reservas")
 public class Reserva {
@@ -64,7 +69,12 @@ public class Reserva {
         this.fechaReserva = LocalDateTime.now();
     }
 
-    // Cancelar NO borra la reserva: solo cambia el estado (regla R6)
+    /**
+     * Cancela la reserva sin borrarla (regla R6). El cupo se libera solo, porque
+     * los cupos ocupados solo cuentan las reservas activas.
+     *@param quien quién cancela: CLIENTE, ADMINISTRADOR o CLASE CANCELADA
+     */
+
     public void cancelar(String quien) {
         this.estado = EstadoReserva.CANCELADA;
         this.fechaCancelacion = LocalDateTime.now();
