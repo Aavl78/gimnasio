@@ -31,11 +31,18 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+/**
+ * Clase grupal del gimnasio, impartida por un entrenador. Cada clase dura una hora:
+ * la hora de fin se calcula sola antes de guardar. Los cupos ocupados no se guardan,
+ * se cuentan con las reservas activas de la clase. Cancelar una clase no la borra,
+ * solo la marca como cancelada.
+ */
+
 @Entity 
 @Table(name= "clases")
 public class Clase {
     @Id 
-    @GeneratedValue(strategy = GenerationType.IDENTITY) //Id se genera automatico 
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // La base de datos asigna el id al guardar 
     private Long id;
     @NotBlank(message = "El nombre de la clase es obligatorio")
     @Column(nullable = false)
@@ -43,13 +50,13 @@ public class Clase {
 
     //Muchas clases pertenecen a un entrenador
     @NotNull (message = "Debe elegir un entrenador")
-    @ManyToOne //muchos a uno
-    @JoinColumn(name = "entrenador_id", nullable = false) //crea la llave foranea de la otra columna
+    @ManyToOne // Un entrenador tiene muchas clases; cada clase tiene un solo entrenador
+    @JoinColumn(name = "entrenador_id", nullable = false) // Llave foránea entrenador_id en la tabla clases
     private Usuario entrenador;
 
 
     @NotNull(message = "La fecha y hora de inicio es obligatoria")
-    @DateTimeFormat (pattern = "yyyy-MM-dd'T'HH:mm") //formato de fecha y hora
+    @DateTimeFormat (pattern = "yyyy-MM-dd'T'HH:mm") // Formato del campo datetime-local del formulario
     @Column(nullable = false)
     private LocalDateTime fechaHoraInicio;
 
