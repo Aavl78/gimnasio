@@ -37,19 +37,12 @@ import jakarta.validation.constraints.NotNull;
  * se cuentan con las reservas activas de la clase. Cancelar una clase no la borra,
  * solo la marca como cancelada.
  */
-<<<<<<< HEAD
-=======
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
 @Entity 
 @Table(name= "clases")
 public class Clase {
     @Id 
-<<<<<<< HEAD
-    @GeneratedValue(strategy = GenerationType.IDENTITY) //La base de datos asigna el id al guardar
-=======
     @GeneratedValue(strategy = GenerationType.IDENTITY) // La base de datos asigna el id al guardar 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     private Long id;
     @NotBlank(message = "El nombre de la clase es obligatorio")
     @Column(nullable = false)
@@ -57,22 +50,13 @@ public class Clase {
 
     //Muchas clases pertenecen a un entrenador
     @NotNull (message = "Debe elegir un entrenador")
-<<<<<<< HEAD
-    @ManyToOne //Un entrenador tiene muchas clases; cada clase tiene un solo entrenador
-    @JoinColumn(name = "entrenador_id", nullable = false) //Llave foránea entrenador_id en la tabla clases
-=======
     @ManyToOne // Un entrenador tiene muchas clases; cada clase tiene un solo entrenador
     @JoinColumn(name = "entrenador_id", nullable = false) // Llave foránea entrenador_id en la tabla clases
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     private Usuario entrenador;
 
 
     @NotNull(message = "La fecha y hora de inicio es obligatoria")
-<<<<<<< HEAD
-    @DateTimeFormat (pattern = "yyyy-MM-dd'T'HH:mm") //Formato del campo datetime-local del formulario
-=======
     @DateTimeFormat (pattern = "yyyy-MM-dd'T'HH:mm") // Formato del campo datetime-local del formulario
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     @Column(nullable = false)
     private LocalDateTime fechaHoraInicio;
 
@@ -92,8 +76,11 @@ public class Clase {
     
     public  Clase(){
     }
+
+    
+
     // Se ejecuta automáticamente antes de guardar o actualizar
-    @PrePersist
+     @PrePersist
     @PreUpdate
     public void calcularHoraFin(){
         if (fechaHoraInicio != null) {

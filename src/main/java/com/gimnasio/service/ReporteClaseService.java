@@ -39,10 +39,7 @@ import com.gimnasio.repository.ReservaRepository;
  * a Excel con Apache POI. El PDF usa las mismas filas, por eso pantalla, Excel y PDF
  * siempre coinciden.
  */
-<<<<<<< HEAD
-=======
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
 @Service
 public class ReporteClaseService {
 
@@ -65,10 +62,7 @@ public class ReporteClaseService {
      * @return una fila por clase, con sus matriculados y sus cancelaciones
      * @throws IllegalArgumentException si falta una fecha o si la inicial es posterior a la final
      */
-<<<<<<< HEAD
-=======
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     public List<ReporteClase> generar(LocalDate desde, LocalDate hasta) {
         if (desde == null || hasta == null) {
             throw new IllegalArgumentException("Debe indicar la fecha inicial y la fecha final");
@@ -97,15 +91,6 @@ public class ReporteClaseService {
     }
 
     /**
-<<<<<<< HEAD
-     * Arma el reporte de las clases que empiezan dentro del rango, tomando los días completos.
-     *
-     * @param desde fecha inicial del rango
-     * @param hasta fecha final del rango
-     * @return una fila por clase, con sus matriculados y sus cancelaciones
-     * @throws IllegalArgumentException si falta una fecha o si la inicial es posterior a la final
-     */
-=======
      * Crea el archivo de Excel (.xlsx) del reporte por clase.
      *
      * @param filas las filas que devuelve generar()
@@ -115,7 +100,6 @@ public class ReporteClaseService {
      * @throws IOException si ocurre un error al crear el archivo
      */
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     public byte[] generarExcel(List<ReporteClase> filas, LocalDate desde, LocalDate hasta) throws IOException {
         try (XSSFWorkbook libro = new XSSFWorkbook();
              ByteArrayOutputStream salida = new ByteArrayOutputStream()) {

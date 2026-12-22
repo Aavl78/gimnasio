@@ -17,10 +17,7 @@ import java.util.List;
  * de reservas canceladas. No es una entidad: no se guarda en la base, la arma
  * ReporteClaseService para la pantalla, el Excel y el PDF.
  */
-<<<<<<< HEAD
-=======
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
 public class ReporteClase {
 
     private final Clase clase;

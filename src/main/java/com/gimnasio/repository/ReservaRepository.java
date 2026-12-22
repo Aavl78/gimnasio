@@ -27,11 +27,8 @@ import com.gimnasio.model.Reserva;
  * filtros del monitoreo del administrador. La única consulta escrita a mano
  * es buscarTraslapes, con @Query en JPQL.
  */
-<<<<<<< HEAD
-=======
 
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
     // R2 y cupos: cuántas reservas activas tiene una clase

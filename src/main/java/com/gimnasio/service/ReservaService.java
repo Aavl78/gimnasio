@@ -30,11 +30,8 @@ import com.gimnasio.repository.UsuarioRepository;
  * cancelación por el cliente (R6 y R7) y por el administrador (R8), listados del
  * cliente y filtros del monitoreo.
  */
-<<<<<<< HEAD
-=======
 
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
 @Service
 public class ReservaService {
 
@@ -61,10 +58,7 @@ public class ReservaService {
      * @return la reserva encontrada
      * @throws IllegalArgumentException si la reserva no existe
      */
-<<<<<<< HEAD
-=======
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     public Reserva buscarPorId(Long id) {
         return reservaRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Reserva no encontrada"));
@@ -80,10 +74,7 @@ public class ReservaService {
      * @return la reserva creada, en estado ACTIVA
      * @throws IllegalArgumentException si alguna regla no se cumple; el mensaje dice cuál
      */
-<<<<<<< HEAD
-=======
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     @Transactional
     public Reserva matricular(Long clienteId, Long claseId) {
         Usuario cliente = usuarioRepository.findById(clienteId)
@@ -139,10 +130,7 @@ public class ReservaService {
      * @throws IllegalArgumentException si la reserva no es suya, si ya estaba cancelada
      *                                  o si ya pasó el límite de tiempo
      */
-<<<<<<< HEAD
-=======
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     @Transactional
     public void cancelarPorCliente(Long reservaId, Long clienteId) {
         Reserva reserva = buscarPorId(reservaId);
@@ -173,10 +161,7 @@ public class ReservaService {
      * @param clienteId id del cliente
      * @return sus reservas activas
      */
-<<<<<<< HEAD
-=======
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     public List<Reserva> listarActivasDelCliente(Long clienteId) {
         List<Reserva> activas = new ArrayList<>();
         LocalDateTime ahora = LocalDateTime.now();
@@ -194,10 +179,7 @@ public class ReservaService {
      * @param clienteId id del cliente
      * @return su historial de reservas
      */
-<<<<<<< HEAD
-=======
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     public List<Reserva> listarHistorialDelCliente(Long clienteId) {
         List<Reserva> historial = new ArrayList<>();
         LocalDateTime ahora = LocalDateTime.now();
@@ -217,16 +199,6 @@ public class ReservaService {
      * @return las reservas que cumplen los filtros, de la más reciente a la más vieja
      */
 
-<<<<<<< HEAD
-    /**
-     * Filtra las reservas para el monitoreo del administrador. Cada filtro es opcional.
-     *
-     * @param claseId id de la clase, o null para todas
-     * @param estado  estado de la reserva, o null para todos
-     * @return las reservas que cumplen los filtros, de la más reciente a la más vieja
-     */
-=======
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     public List<Reserva> filtrar(Long claseId, EstadoReserva estado) {
         if (claseId != null && estado != null) {
             return reservaRepository.findByClaseIdAndEstadoOrderByFechaReservaDesc(claseId, estado);
@@ -246,10 +218,7 @@ public class ReservaService {
      * @param reservaId id de la reserva
      * @throws IllegalArgumentException si la reserva no existe o ya estaba cancelada
      */
-<<<<<<< HEAD
-=======
 
->>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
     @Transactional
     public void cancelarPorAdmin(Long reservaId) {
         Reserva reserva = buscarPorId(reservaId);
