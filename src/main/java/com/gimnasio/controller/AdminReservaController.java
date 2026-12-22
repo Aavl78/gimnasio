@@ -23,6 +23,11 @@ import com.gimnasio.model.EstadoReserva;
 import com.gimnasio.service.ClaseService;
 import com.gimnasio.service.ReservaService;
 
+/**
+ * Controller del monitoreo de reservas para el administrador: filtra por clase y por
+ * estado, y permite cancelar cualquier reserva (regla R8). Solo lo usa el entrenador.
+ */
+
 @Controller
 @RequestMapping("/admin/reservas")
 public class AdminReservaController {
@@ -35,7 +40,15 @@ public class AdminReservaController {
         this.claseService = claseService;
     }
 
-    // Lista con filtros opcionales: /admin/reservas?claseId=3&estado=ACTIVA
+ /**
+     * Muestra las reservas con filtros opcionales, por ejemplo /admin/reservas?claseId=3&estado=ACTIVA.
+     *
+     * @param claseId id de la clase, o null para todas
+     * @param estado  estado de la reserva, o null para todos
+     * @param model   datos que se envían a la vista
+     * @return la vista admin/reservas
+     */
+
     @GetMapping
     public String listar(@RequestParam(name = "claseId", required = false) Long claseId,
                          @RequestParam(name = "estado", required = false) EstadoReserva estado,
@@ -48,7 +61,14 @@ public class AdminReservaController {
         return "admin/reservas";
     }
 
-    // R8: cancelar cualquier reserva
+/**
+     * Cancela cualquier reserva, sin límite de tiempo (regla R8).
+     *
+     * @param id       id de la reserva
+     * @param redirect mensaje de éxito o de error que se muestra después de redirigir
+     * @return redirección al monitoreo de reservas
+     */
+
     @PostMapping("/{id}/cancelar")
     public String cancelar(@PathVariable("id") Long id, RedirectAttributes redirect) {
         try {
