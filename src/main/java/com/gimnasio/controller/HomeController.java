@@ -13,12 +13,29 @@ package com.gimnasio.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
+/**
+ * Controller de las páginas generales: el inicio de sesión y la página de inicio,
+ * que muestra opciones distintas según el rol.
+ */
+
 @Controller
 public class HomeController {
      @GetMapping("/login")
     public String login() {
         return "login";      // muestra templates/login.html
     }
+
+        /**
+     * Muestra la página de inicio de sesión.
+     *
+     * @return la vista login
+     */
+
+        /**
+     * Muestra la página de inicio después de iniciar sesión.
+     *
+     * @return la vista inicio
+     */
 
     @GetMapping("/")
     public String inicio() {

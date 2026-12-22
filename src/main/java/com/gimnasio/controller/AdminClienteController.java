@@ -27,6 +27,11 @@ import com.gimnasio.service.UsuarioService;
 
 import jakarta.validation.Valid;
 
+/**
+ * Controller de la gestión de clientes para el administrador: listar, crear, editar,
+ * activar y desactivar. Está bajo /admin, así que solo lo puede usar el entrenador.
+ */
+
 @Controller
 @RequestMapping("/admin/clientes")
 public class AdminClienteController {
@@ -34,27 +39,44 @@ public class AdminClienteController {
     private final ClienteService clienteService;
     private final UsuarioService usuarioService;   // NUEVO
 
-    // Spring entrega los dos services
     public AdminClienteController(ClienteService clienteService, UsuarioService usuarioService) {
         this.clienteService = clienteService;
         this.usuarioService = usuarioService;      // NUEVO
     }
 
-    // Lista de todos los clientes
+        /**
+     * Muestra la lista de clientes.
+     *
+     * @param model datos que se envían a la vista
+     * @return la vista admin/clientes
+     */
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("clientes", clienteService.listarClientes());
         return "admin/clientes";
     }
 
-    //muestra el formulario vacío para crear un cliente
+/**
+     * Muestra el formulario vacío para crear un cliente.
+     *
+     * @param model datos que se envían a la vista
+     * @return la vista admin/cliente-nuevo
+     */
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("usuario", new Usuario());
         return "admin/cliente-nuevo";
     }
 
-    //recibe el formulario y crea el cliente
+/**
+     * Crea un cliente desde el panel del administrador, con las mismas reglas del registro.
+     *
+     * @param usuario   datos escritos en el formulario
+     * @param resultado errores de los campos obligatorios
+     * @param model     datos que se envían a la vista si hay error
+     * @param redirect  mensaje de éxito que se muestra después de redirigir
+     * @return redirección a la lista de clientes, o la vista admin/cliente-nuevo con el error
+     */
     @PostMapping("/nuevo")
     public String crear(@Valid @ModelAttribute("usuario") Usuario usuario,
                         BindingResult resultado,
@@ -72,15 +94,30 @@ public class AdminClienteController {
         redirect.addFlashAttribute("exito", "Cliente creado correctamente");
         return "redirect:/admin/clientes";
     }
-
-    // Formulario de edición
-    @GetMapping("/{id}/editar")
+/**
+     * Muestra el formulario para editar un cliente.
+     *
+     * @param id    id del cliente
+     * @param model datos que se envían a la vista
+     * @return la vista admin/cliente-editar
+     */    @GetMapping("/{id}/editar")
     public String formularioEditar(@PathVariable("id") Long id, Model model) {
         model.addAttribute("cliente", clienteService.buscarPorId(id));
         return "admin/cliente-editar";
     }
 
-    // Guardar la edición
+/**
+     * Guarda los cambios de un cliente.
+     *
+     * @param id       id del cliente
+     * @param nombre   nombre nuevo
+     * @param cedula   cédula nueva
+     * @param correo   correo nuevo
+     * @param telefono teléfono nuevo
+     * @param redirect mensaje de éxito o de error que se muestra después de redirigir
+     * @return redirección a la lista de clientes, o de vuelta al formulario si hay error
+     */
+
     @PostMapping("/{id}/editar")
     public String editar(@PathVariable("id") Long id,
                          @RequestParam("nombre") String nombre,
@@ -98,12 +135,28 @@ public class AdminClienteController {
         }
     }
 
+    /**
+     * Desactiva un cliente: ya no puede iniciar sesión, pero no se borra.
+     *
+     * @param id       id del cliente
+     * @param redirect mensaje de éxito que se muestra después de redirigir
+     * @return redirección a la lista de clientes
+     */
+
     @PostMapping("/{id}/desactivar")
     public String desactivar(@PathVariable("id") Long id, RedirectAttributes redirect) {
         clienteService.desactivar(id);
         redirect.addFlashAttribute("exito", "Cliente desactivado");
         return "redirect:/admin/clientes";
     }
+
+    /**
+     * Vuelve a activar un cliente.
+     *
+     * @param id       id del cliente
+     * @param redirect mensaje de éxito que se muestra después de redirigir
+     * @return redirección a la lista de clientes
+     */
 
     @PostMapping("/{id}/activar")
     public String activar(@PathVariable("id") Long id, RedirectAttributes redirect) {

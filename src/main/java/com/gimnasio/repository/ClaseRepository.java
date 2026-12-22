@@ -21,10 +21,17 @@ import com.gimnasio.model.Usuario;
  * Acceso a la tabla de clases. Spring Data arma cada consulta a partir del
  * nombre del método, por eso no hay código SQL.
  */
+<<<<<<< HEAD
 public interface ClaseRepository extends JpaRepository<Clase, Long> {
     // Obtener todas las clases de un entrenador
     List<Clase> findByEntrenador(Usuario entrenador);
+=======
+>>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
 
+
+public interface ClaseRepository extends JpaRepository<Clase, Long> { 
+    // Obtener todas las clases de un entrenador
+    List<Clase> findByEntrenador(Usuario entrenador); 
     // Todas las clases ordenadas por fecha y hora de inicio
     List<Clase> findAllByOrderByFechaHoraInicioAsc();
 

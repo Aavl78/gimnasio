@@ -29,6 +29,10 @@ import jakarta.persistence.Table;
  * tiene muchas reservas y una clase tiene muchas reservas. Una reserva nunca se borra:
  * al cancelarse cambia a CANCELADA y guarda cuándo y quién la canceló (regla R6).
  */
+<<<<<<< HEAD
+=======
+
+>>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
 @Entity
 @Table(name = "reservas")
 public class Reserva {
@@ -69,10 +73,18 @@ public class Reserva {
         this.fechaReserva = LocalDateTime.now();
     }
 
+<<<<<<< HEAD
     /**
      * Cancela la reserva sin borrarla (regla R6). El cupo se libera solo, porque
      * los cupos ocupados solo cuentan las reservas activas.
      *@param quien quién cancela: CLIENTE, ADMINISTRADOR o CLASE CANCELADA
+=======
+        /**
+     * Cancela la reserva sin borrarla (regla R6). El cupo se libera solo, porque
+     * los cupos ocupados solo cuentan las reservas activas.
+     *
+     * @param quien quién cancela: CLIENTE, ADMINISTRADOR o CLASE CANCELADA
+>>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
      */
 
     public void cancelar(String quien) {

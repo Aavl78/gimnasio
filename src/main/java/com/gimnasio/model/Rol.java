@@ -10,6 +10,12 @@
  */
 package com.gimnasio.model;
 
+/**
+ * Roles del sistema. ENTRENADOR funciona como administrador (rutas /admin) y CLIENTE
+ * se matricula en las clases (rutas /cliente). Spring Security los usa para decidir
+ * quién entra a cada página.
+ */
+
 public enum Rol {
    ENTRENADOR,
    CLIENTE

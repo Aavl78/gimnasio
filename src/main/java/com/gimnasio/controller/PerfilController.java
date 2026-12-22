@@ -23,6 +23,11 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.gimnasio.model.Usuario;
 import com.gimnasio.service.ClienteService;
 
+/**
+ * Controller de "Mi perfil": el cliente actualiza sus datos y cambia su contraseña.
+ * El cliente siempre sale de la sesión, así nadie puede editar el perfil de otro.
+ */
+
 @Controller
 @RequestMapping("/cliente/perfil")
 public class PerfilController {
@@ -33,12 +38,31 @@ public class PerfilController {
         this.clienteService = clienteService;
     }
 
+        /**
+     * Muestra el perfil del cliente que inició sesión.
+     *
+     * @param principal usuario que inició sesión; su nombre es el correo
+     * @param model     datos que se envían a la vista
+     * @return la vista cliente/perfil
+     */
+
     @GetMapping
     public String verPerfil(Principal principal, Model model) {
         Usuario cliente = clienteService.buscarPorCorreo(principal.getName());
         model.addAttribute("cliente", cliente);
         return "cliente/perfil";
     }
+
+        /**
+     * Actualiza el nombre, la cédula y el teléfono del cliente que inició sesión.
+     *
+     * @param principal usuario que inició sesión
+     * @param nombre    nombre nuevo
+     * @param cedula    cédula nueva
+     * @param telefono  teléfono nuevo
+     * @param redirect  mensaje de éxito o de error que se muestra después de redirigir
+     * @return redirección al perfil
+     */
 
     @PostMapping
     public String actualizar(Principal principal,
@@ -63,6 +87,15 @@ public class PerfilController {
 
         return "redirect:/cliente/perfil";
     }
+
+      /**
+     * Cambia la contraseña del cliente que inició sesión.
+     *
+     * @param principal     usuario que inició sesión
+     * @param nuevaPassword contraseña nueva
+     * @param redirect      mensaje de éxito o de error que se muestra después de redirigir
+     * @return redirección al perfil
+     */
 
     @PostMapping("/password")
     public String cambiarPassword(Principal principal,

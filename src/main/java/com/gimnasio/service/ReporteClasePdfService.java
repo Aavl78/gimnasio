@@ -30,13 +30,26 @@ import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
 import com.lowagie.text.pdf.PdfWriter;
 
+/**
+ * Exporta el Reporte 1 (clases por rango de fechas) a PDF con OpenPDF. Usa las mismas
+ * filas que arma ReporteClaseService, por eso el PDF coincide con la pantalla y el Excel.
+ */
 @Service
 public class ReporteClasePdfService {
 
     private static final DateTimeFormatter FORMATO_DIA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter FORMATO_FECHA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-    // Crea el PDF del Reporte 1 con las mismas filas que se ven en pantalla
+        /**
+     * Crea el archivo PDF del reporte por clase, en hoja horizontal.
+     *
+     * @param filas las filas que devuelve ReporteClaseService.generar()
+     * @param desde fecha inicial, para el encabezado
+     * @param hasta fecha final, para el encabezado
+     * @return el PDF en bytes, listo para descargar
+     * @throws DocumentException si ocurre un error al crear el PDF
+     */
+
     public byte[] generarPdf(List<ReporteClase> filas, LocalDate desde, LocalDate hasta) throws DocumentException {
         ByteArrayOutputStream salida = new ByteArrayOutputStream();
         Document documento = new Document(PageSize.A4.rotate());   // hoja horizontal: la tabla tiene 8 columnas

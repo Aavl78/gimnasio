@@ -14,6 +14,10 @@ package com.gimnasio.model;
  * Estados posibles de una reserva. Solo hay dos: ACTIVA y CANCELADA (regla R6).
  * Se guarda como texto en la base de datos gracias a @Enumerated(EnumType.STRING).
  */
+<<<<<<< HEAD
+=======
+
+>>>>>>> e3402b17f914ebcef1218ae3ed44e1ebf39fecb6
 public enum EstadoReserva {
 
     ACTIVA("Activa"),
