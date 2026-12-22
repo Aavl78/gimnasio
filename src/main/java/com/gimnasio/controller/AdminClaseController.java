@@ -23,6 +23,11 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.gimnasio.model.Clase;
 import com.gimnasio.service.ClaseService;
 
+/**
+ * Controller de la gestión de clases para el administrador: listar, crear, editar y
+ * cancelar. Está bajo /admin, así que solo lo puede usar el entrenador.
+ */
+
 @Controller 
 @RequestMapping("/admin/clases") //ruta base para todas las acciones de este controlador
 public class AdminClaseController {
@@ -33,11 +38,25 @@ public class AdminClaseController {
         this.claseService = claseService;
     }
 
+    /**
+     * Muestra la lista de todas las clases.
+     *
+     * @param model datos que se envían a la vista
+     * @return la vista admin/clases
+     */
+
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("clases", claseService.ListarTodas());
         return "admin/clases";
     }
+
+    /**
+     * Muestra el formulario vacío para crear una clase.
+     *
+     * @param model datos que se envían a la vista
+     * @return la vista admin/clase-form
+     */
 
     @GetMapping("/nueva")
     public String nueva(Model model) {
@@ -46,6 +65,14 @@ public class AdminClaseController {
         return "admin/clase-form";
     }
 
+    /**
+     * Muestra el formulario con los datos de una clase para editarla.
+     *
+     * @param id    id de la clase
+     * @param model datos que se envían a la vista
+     * @return la vista admin/clase-form
+     */
+
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable("id") Long id, Model model) {
         model.addAttribute("clase", claseService.buscarPorId(id));
@@ -53,7 +80,16 @@ public class AdminClaseController {
         return "admin/clase-form";
     }
 
-    // Sirve para crear y para editar
+    /**
+     * Guarda una clase nueva o editada.
+     *
+     * @param clase        datos escritos en el formulario
+     * @param entrenadorId id del entrenador elegido
+     * @param model        datos que se envían a la vista si hay error
+     * @param redirect     mensaje de éxito que se muestra después de redirigir
+     * @return redirección a la lista de clases, o la vista admin/clase-form con el error
+     */
+
     @PostMapping("/guardar")
     public String guardar(@ModelAttribute("clase") Clase clase,
                           @RequestParam("entrenadorId") Long entrenadorId,
@@ -69,6 +105,14 @@ public class AdminClaseController {
             return "admin/clase-form";
         }
     }
+
+    /**
+     * Cancela una clase y sus reservas activas.
+     *
+     * @param id       id de la clase
+     * @param redirect mensaje de éxito que se muestra después de redirigir
+     * @return redirección a la lista de clases
+     */
 
     @PostMapping("/{id}/cancelar")
     public String cancelar(@PathVariable("id") Long id, RedirectAttributes redirect) {
