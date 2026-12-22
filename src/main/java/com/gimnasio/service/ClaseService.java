@@ -2,8 +2,8 @@
  * Universidad Central
  * Curso: Programación de Lenguajes de Cuarta Generación
  * Proyecto: Sistema de Reserva de Clases de Gimnasio
- * Integrantes: Andrés Vargas León 113120163, Jose Gabriel Castro Berrocal 119300589,
- *              Roberth Cordero Alvarez 206500842
+ * Integrantes: Andrés Vargas León (113120163), Jose Gabriel Castro Berrocal (119300589),
+ *              Roberth Cordero Alvarez (206500842)
  * Archivo: ClaseService.java
  * Descripción: Contiene la lógica de negocio para administrar las clases del gimnasio.
  * Fecha: 12/12/2026
@@ -52,23 +52,16 @@ public class ClaseService {
         this.reservaRepository = reservaRepository;
     }
 
-    //Todas las clases (para el administrador)
+     /**
+     * Lista todas las clases para el administrador, canceladas incluidas.
+     *
+     * @return todas las clases, ordenadas por fecha y hora de inicio
+     */
     public List<Clase> ListarTodas(){
         return claseRepository.findAllByOrderByFechaHoraInicioAsc();
     }
 
-    // Solo las clases no canceladas que todavía no empiezan (para el cliente)
-    public List<Clase> listarDisponibles() {
-        List<Clase> disponibles = new ArrayList<>();
-        LocalDateTime ahora = LocalDateTime.now();
-
-        for (Clase c : claseRepository.findAllByOrderByFechaHoraInicioAsc()) {
-            if (!c.isCancelada() && c.getFechaHoraInicio().isAfter(ahora)) {
-                disponibles.add(c);
-            }
-        }
-        return disponibles;
-    }
+    
 
     /**
      * Lista las clases que ve el cliente: las no canceladas de los últimos 7 días en adelante.

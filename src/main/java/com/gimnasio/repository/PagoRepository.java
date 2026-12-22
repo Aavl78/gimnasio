@@ -2,8 +2,8 @@
  * Universidad Central
  * Curso: Programación de Lenguajes de Cuarta Generación
  * Proyecto: Sistema de Reserva de Clases de Gimnasio
- * Integrantes: Andrés Vargas León 113120163, Jose Gabriel Castro Berrocal 119300589,
- *              Roberth Cordero Alvarez 206500842
+ * Integrantes: Andrés Vargas León (113120163), Jose Gabriel Castro Berrocal (119300589),
+ *              Roberth Cordero Alvarez (206500842)
  * Archivo: PagoRepository.java
  * Descripción: Consultas a la base de datos sobre los pagos de membresía.
  * Fecha: 12/12/2026
