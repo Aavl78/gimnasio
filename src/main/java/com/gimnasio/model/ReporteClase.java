@@ -12,6 +12,12 @@ package com.gimnasio.model;
 
 import java.util.List;
 
+/**
+ * Una fila del reporte por clase: la clase, sus clientes matriculados y la cantidad
+ * de reservas canceladas. No es una entidad: no se guarda en la base, la arma
+ * ReporteClaseService para la pantalla, el Excel y el PDF.
+ */
+
 public class ReporteClase {
 
     private final Clase clase;

@@ -21,6 +21,14 @@ import org.springframework.data.repository.query.Param;
 import com.gimnasio.model.EstadoReserva;
 import com.gimnasio.model.Reserva;
 
+/**
+ * Acceso a la tabla de reservas. Tiene las consultas de las reglas de matrícula
+ * (cupos, duplicados y traslapes), las del historial del cliente y las de los
+ * filtros del monitoreo del administrador. La única consulta escrita a mano
+ * es buscarTraslapes, con @Query en JPQL.
+ */
+
+
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
     // R2 y cupos: cuántas reservas activas tiene una clase
